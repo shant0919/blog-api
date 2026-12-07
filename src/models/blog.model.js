@@ -11,6 +11,7 @@ const blogSchema = new mongoose.Schema(
     description: {
       type: String,
       required: true,
+      trim: true,
     },
     views: {
       type: Number,
