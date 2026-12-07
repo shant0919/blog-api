@@ -13,7 +13,7 @@ export const verifyJWT = asyncHandler(async (req, _, next) => {
   try {
     decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
   } catch (error) {
-    new ApiError(401, "Invalid or expired access token");
+    throw new ApiError(401, "Invalid or expired access token");
   }
 
   const user = await User.findById(decodedToken?.id).select(
