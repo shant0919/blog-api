@@ -26,4 +26,14 @@ const createBlog = asyncHandler(async (req, res) => {
     .json(new ApiResponse(201, blog, "Blog created Successfully"));
 });
 
-export { createBlog };
+const getAllBlog = asyncHandler(async (req, res) => {
+  const blogs = await Blog.find({ isPublished: true })
+    .sort({ createdAt: -1 })
+    .populate("owner", "username fullName");
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, blogs, "Blogs fetched successfully"));
+});
+
+export { createBlog, getAllBlog };

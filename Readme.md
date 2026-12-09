@@ -12,8 +12,6 @@ A RESTful API for a blogging platform where users can create, manage, and intera
 
 ## To-Do
 
-## To-Do
-
 ### Setup & Auth
 
 - [x] Project structure, Express server, MongoDB connection
@@ -25,8 +23,8 @@ A RESTful API for a blogging platform where users can create, manage, and intera
 
 ### Blogs
 
-- [ ] `createBlog` (protected, owner from `req.user`)
-- [ ] `getAllBlogs` (public)
+- [x] `createBlog` (protected, owner from `req.user`)
+- [x] `getAllBlogs` (public)
 - [ ] `getBlogById` (public, handle invalid/missing id)
 - [ ] `updateBlog` (protected + owner only)
 - [ ] `deleteBlog` (protected + owner only)
