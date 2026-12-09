@@ -26,7 +26,7 @@ const createBlog = asyncHandler(async (req, res) => {
     .json(new ApiResponse(201, blog, "Blog created Successfully"));
 });
 
-const getAllBlog = asyncHandler(async (req, res) => {
+const getAllBlogs = asyncHandler(async (req, res) => {
   const blogs = await Blog.find({ isPublished: true })
     .sort({ createdAt: -1 })
     .populate("owner", "username fullName");
