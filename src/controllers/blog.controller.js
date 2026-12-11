@@ -43,19 +43,22 @@ const getBlogById = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Invalid blog id");
   }
 
-  const blog = await Blog.findByIdAndUpdate(
-    id,
-    { $inc: { view: 1 } },
-    { new: true },
-  ).populate("owner", "username fullName");
+  const blog = await Blog.findById(id).populate("owner", "username fullName");
 
   if (!blog) {
-    throw new ApiError(400, "Blog not found");
+    throw new ApiError(404, "Blog not found");
   }
 
-  if (blog.isPublished) {
-    throw new ApiError(400, "Blog is not published");
+  if (!blog.isPublished) {
+    throw new ApiError(404, "Blog is not published");
   }
+
+  blog.views += 1;
+  await blog.save();
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, "Blog fetched successfully"));
 });
 
 export { createBlog, getAllBlogs, getBlogById };

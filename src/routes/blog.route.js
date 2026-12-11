@@ -3,7 +3,7 @@ import {
   createBlog,
   getAllBlogs,
   getBlogById,
-} from "../controllers/blog.contoller.js";
+} from "../controllers/blog.controller.js";
 import { verifyJWT } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
