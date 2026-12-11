@@ -2,6 +2,7 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { ApiError } from "../utils/ApiError.js";
 import { Blog } from "../models/blog.model.js";
+import mongoose from "mongoose";
 
 const createBlog = asyncHandler(async (req, res) => {
   const { title, description } = req.body;
@@ -36,4 +37,25 @@ const getAllBlogs = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, blogs, "Blogs fetched successfully"));
 });
 
-export { createBlog, getAllBlog };
+const getBlogById = asyncHandler(async (req, res) => {
+  const id = req.params.id;
+  if (!mongoose.isValidObjectId(id)) {
+    throw new ApiError(400, "Invalid blog id");
+  }
+
+  const blog = await Blog.findByIdAndUpdate(
+    id,
+    { $inc: { view: 1 } },
+    { new: true },
+  ).populate("owner", "username fullName");
+
+  if (!blog) {
+    throw new ApiError(400, "Blog not found");
+  }
+
+  if (blog.isPublished) {
+    throw new ApiError(400, "Blog is not published");
+  }
+});
+
+export { createBlog, getAllBlogs, getBlogById };
