@@ -78,7 +78,7 @@ const updateBlog = asyncHandler(async (req, res) => {
   const blog_id = req.params.id;
 
   if (!mongoose.isValidObjectId(blog_id)) {
-    throw new ApiError(400, "Invalid user id");
+    throw new ApiError(400, "Invalid blog id");
   }
 
   const blog = await Blog.findById(blog_id);
@@ -91,10 +91,10 @@ const updateBlog = asyncHandler(async (req, res) => {
     throw new ApiError(403, "You are not allowed to update this blog");
   }
 
-  blog = await Blog.updateOne(
-    { id: blog_id },
-    { $set: { title: title, description: description } },
-  );
+  //update blog
+  blog.title = title;
+  blog.description = description;
+  await blog.save();
 
   return res
     .status(200)

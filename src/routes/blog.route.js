@@ -15,6 +15,6 @@ router.route("/").post(verifyJWT, createBlog);
 
 router.route("/:id").get(getBlogById);
 
-router.route("/update").post(verifyJWT, updateBlog);
+router.route("/:id").post(verifyJWT, updateBlog);
 
 export default router;
