@@ -61,4 +61,44 @@ const getBlogById = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, blog, "Blog fetched successfully"));
 });
 
-export { createBlog, getAllBlogs, getBlogById };
+const updateBlog = asyncHandler(async (req, res) => {
+  // take input from body
+  const { title, description } = req.body;
+
+  // validate title and description
+  if (
+    [title, description].some(
+      (field) => typeof field !== "string" || field.trim() === "",
+    )
+  ) {
+    throw new ApiError(400, "All fields are required");
+  }
+
+  // find blog
+  const blog_id = req.params.id;
+
+  if (!mongoose.isValidObjectId(blog_id)) {
+    throw new ApiError(400, "Invalid user id");
+  }
+
+  const blog = await Blog.findById(blog_id);
+
+  if (!blog) {
+    throw new ApiError(404, "Blog not found");
+  }
+
+  if (blog.owner.toString() !== req.user._id.toString()) {
+    throw new ApiError(403, "You are not allowed to update this blog");
+  }
+
+  blog = await Blog.updateOne(
+    { id: blog_id },
+    { $set: { title: title, description: description } },
+  );
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, blog, "Blog updated successsfully"));
+});
+
+export { createBlog, getAllBlogs, getBlogById, updateBlog };
