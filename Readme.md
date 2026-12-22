@@ -27,8 +27,8 @@ A RESTful API for a blogging platform where users can create, manage, and intera
 - [x] `getAllBlogs` (public)
 - [x] `getBlogById` (public, handle invalid/missing id)
 - [x] `updateBlog` (protected + owner only)
-- [ ] `deleteBlog` (protected + owner only)
-- [ ] Blog routes mounted at `/api/v1/blogs`
+- [x] `deleteBlog` (protected + owner only)
+- [x] Blog routes mounted at `/api/v1/blogs`
 
 ### Comments
 

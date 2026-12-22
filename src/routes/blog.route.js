@@ -1,6 +1,7 @@
 import express from "express";
 import {
   createBlog,
+  deleteBlog,
   getAllBlogs,
   getBlogById,
   updateBlog,
@@ -16,5 +17,7 @@ router.route("/").post(verifyJWT, createBlog);
 router.route("/:id").get(getBlogById);
 
 router.route("/:id").post(verifyJWT, updateBlog);
+
+router.route("/:id").delete(verifyJWT, deleteBlog);
 
 export default router;

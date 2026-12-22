@@ -101,4 +101,28 @@ const updateBlog = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, blog, "Blog updated successsfully"));
 });
 
-export { createBlog, getAllBlogs, getBlogById, updateBlog };
+const deleteBlog = asyncHandler(async (req, res) => {
+  const blog_id = req.params.id;
+
+  if (!mongoose.isValidObjectId(blog_id)) {
+    throw new ApiError(400, "Invalid blog id");
+  }
+
+  const blog = await Blog.findById(blog_id);
+
+  if (!blog) {
+    throw new ApiError(404, "Blog not found");
+  }
+
+  if (blog.owner.toString() !== req.user._id.toString()) {
+    throw new ApiError(403, "You are not allowed to delete this blog");
+  }
+
+  await blog.deleteOne();
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, {}, "Blog deleted successfully"));
+});
+
+export { createBlog, getAllBlogs, getBlogById, updateBlog, deleteBlog };
