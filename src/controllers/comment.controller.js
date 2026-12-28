@@ -6,7 +6,7 @@ import mongoose from "mongoose";
 import { Blog } from "../models/blog.model.js";
 
 const addComment = asyncHandler(async (req, res) => {
-  const blog_id = req.params.blogId;
+  const blog_id = req.params.id;
 
   if (!mongoose.isValidObjectId(blog_id)) {
     throw new ApiError(400, "Invalid blog id");
@@ -36,7 +36,7 @@ const addComment = asyncHandler(async (req, res) => {
 });
 
 const getCommentsForBlog = asyncHandler(async (req, res) => {
-  const blog_id = req.params.blogId;
+  const blog_id = req.params.id;
 
   if (!mongoose.isValidObjectId(blog_id)) {
     throw new ApiError(400, "Invalid blog id");
