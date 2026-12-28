@@ -2,6 +2,7 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { ApiError } from "../utils/ApiError.js";
 import { Blog } from "../models/blog.model.js";
+import { Comment } from "../models/comment.model.js";
 import mongoose from "mongoose";
 
 const createBlog = asyncHandler(async (req, res) => {
@@ -117,6 +118,8 @@ const deleteBlog = asyncHandler(async (req, res) => {
   if (blog.owner.toString() !== req.user._id.toString()) {
     throw new ApiError(403, "You are not allowed to delete this blog");
   }
+
+  await Comment.deleteMany({ blog: blog_id });
 
   await blog.deleteOne();
 

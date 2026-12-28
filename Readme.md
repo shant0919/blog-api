@@ -29,6 +29,7 @@ A RESTful API for a blogging platform where users can create, manage, and intera
 - [x] `updateBlog` (protected + owner only)
 - [x] `deleteBlog` (protected + owner only)
 - [x] Blog routes mounted at `/api/v1/blogs`
+- [x] deleting a blog should also delete its comments( add this feature when comments exists).
 
 ### Comments
 

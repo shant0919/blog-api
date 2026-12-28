@@ -10,6 +10,7 @@ import express from "express";
 import connectDB from "./db/index.js";
 import userRouter from "./routes/user.route.js";
 import blogRouter from "./routes/blog.route.js";
+import commentRouter from "./routes/comment.route.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 
 const app = express();
@@ -28,4 +29,5 @@ connectDB()
 
 app.use("/api/v1/users", userRouter);
 app.use("/api/v1/blogs", blogRouter);
+app.use("/api/v1/comments", commentRouter);
 app.use(errorHandler);
